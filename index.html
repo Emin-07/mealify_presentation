@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mealify — CRM производства полуфабрикатов · презентация проекта</title>
+  <style>
+    :root{
+      --bg:#11100D;
+      --bg-soft:#17130F;
+      --bg-card:rgba(35,31,25,0.68);
+      --line:rgba(255,255,255,.105);
+      --line-strong:rgba(255,255,255,.16);
+      --text:rgba(247,239,226,.94);
+      --muted:rgba(247,239,226,.62);
+      --dim:rgba(247,239,226,.38);
+      --gold:#D3A646;
+      --gold-2:#F0C86A;
+      --gold-glow:rgba(211,166,70,.32);
+      --green:#6FD081;
+      --red:#FF6B5F;
+      --blue:#69B7E8;
+      --purple:#A78BFA;
+      --orange:#F3A04D;
+      --cyan:#48E0D5;
+      --pink:#F083B5;
+      --olive:#A4B75B;
+      --white:#ffffff;
+      --shadow:0 32px 80px rgba(0,0,0,.5);
+      --radius:28px;
+      --max:1280px;
+      --navW:230px;
+      --sectionGap:140px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    h1,h2,h3,h4,p,span,div,b,strong,code{overflow-wrap:break-word;word-break:break-word;hyphens:auto}
+    img,svg{max-width:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(211,166,70,.16), transparent 26%),
+        radial-gradient(circle at 82% 14%, rgba(72,224,213,.10), transparent 26%),
+        radial-gradient(circle at 50% 96%, rgba(167,139,250,.10), transparent 30%),
+        linear-gradient(180deg,#11100D 0%,#17130F 40%,#11100D 100%);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background-image:linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px, transparent 1px);
+      background-size:32px 32px;
+      mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25));
+      pointer-events:none;
+      z-index:0;
+    }
+    .layout{display:flex; min-height:100vh; position:relative; z-index:1}
+    .sidebar{
+      width:var(--navW);
+      min-height:100vh;
+      position:sticky;
+      top:0;
+      align-self:flex-start;
+      padding:20px 14px 18px;
+      background:linear-gradient(180deg, rgba(23,19,15,.92), rgba(23,19,15,.72));
+      backdrop-filter: blur(14px);
+      border-right:1px solid var(--line);
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .brand{
+      padding:18px 18px 20px;
+      border:1px solid var(--line);
+      border-radius:24px;
+      background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015));
+      box-shadow:var(--shadow);
+    }
+    .brand-mark{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+    .shield{
+      width:46px;height:46px;border-radius:16px;
+      background:linear-gradient(180deg,var(--gold-2),var(--gold));
+      box-shadow:0 14px 30px var(--gold-glow);
+      position:relative;
+      display:grid;place-items:center;
+      color:#1c1710;font-weight:900;font-size:20px;
+    }
+    .brand h1{font-size:21px;line-height:1.1;letter-spacing:-.03em;margin:0 0 10px}
+    .brand p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+    .nav-title{color:var(--dim);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin:0 0 6px 6px}
+    .nav-list{display:grid;gap:8px}
+    .nav-link{
+      display:grid;grid-template-columns:28px 1fr;gap:9px;align-items:center;
+      padding:10px 10px;border-radius:15px;text-decoration:none;color:var(--muted);
+      border:1px solid transparent;transition:.25s ease;
+      position:relative;
+    }
+    .nav-link:hover,.nav-link.active{background:rgba(211,166,70,.10); color:var(--text); border-color:rgba(211,166,70,.24)}
+    .nav-link .num{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.1em}
+    .nav-link b{display:block;font-size:13px;line-height:1.25;margin-bottom:2px}
+    .nav-link span{font-size:11px;line-height:1.35;color:var(--dim)}
+    .sidebar-note{margin-top:auto;padding:16px 18px;border-radius:22px;background:linear-gradient(180deg,rgba(211,166,70,.12),rgba(211,166,70,.02));border:1px solid rgba(211,166,70,.2)}
+    .sidebar-note b{display:block;margin-bottom:8px;font-size:14px}
+    .sidebar-note span{display:block;color:var(--muted);font-size:12px;line-height:1.45}
+
+    .content{flex:1; padding:42px 34px 120px}
+    .section{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      padding:28px 0;
+      scroll-margin-top:18px;
+    }
+    .shell{
+      width:min(100%, var(--max));
+      margin:0 auto;
+      background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius:36px;
+      box-shadow:var(--shadow);
+      padding:40px;
+      position:relative;
+      overflow:hidden;
+      backdrop-filter:blur(22px) saturate(130%);
+    }
+    .shell::before{
+      content:""; position:absolute; width:620px;height:620px;border-radius:50%; background:radial-gradient(circle, rgba(211,166,70,.16), transparent 62%); right:-220px; top:-240px; pointer-events:none;
+    }
+    .shell::after{
+      content:""; position:absolute; left:-180px; bottom:-180px; width:460px; height:460px; border-radius:50%; background:radial-gradient(circle, rgba(72,224,213,.07), transparent 62%); pointer-events:none;
+    }
+    .slide-no{font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:800;text-transform:uppercase;margin-bottom:14px}
+    .kicker{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid rgba(211,166,70,.24);background:rgba(211,166,70,.08);color:var(--gold-2);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .headline{font-size:clamp(38px,6vw,84px);line-height:.95;letter-spacing:-.05em;margin:18px 0 18px;max-width:11ch}
+    .headline span{color:var(--gold-2)}
+    .lead{font-size:18px;line-height:1.65;color:var(--muted);max-width:760px;margin:0}
+    .muted{color:var(--muted)}
+    .subhead{font-size:clamp(32px,4vw,54px);line-height:1.06;letter-spacing:-.04em;margin:12px 0 18px}
+    .subhead span{color:var(--gold-2)}
+    .cols{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+    .hero-build{
+      min-height:520px;
+      border-radius:30px;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(circle at 50% 32%, rgba(240,200,106,.22), transparent 34%),
+        radial-gradient(circle at 20% 80%, rgba(211,166,70,.2), transparent 38%),
+        linear-gradient(145deg,#1e1812,#14110c 70%);
+      position:relative;
+      overflow:hidden;
+      display:grid;
+      place-items:center;
+      isolation:isolate;
+    }
+    .hero-build::before{
+      content:"";
+      position:absolute;
+      width:540px;
+      height:540px;
+      border-radius:50%;
+      border:1px solid rgba(240,200,106,.26);
+      box-shadow:0 0 80px rgba(211,166,70,.16), inset 0 0 60px rgba(240,200,106,.06);
+      transform:rotate(-14deg);
+      z-index:0;
+    }
+    .hero-build::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size:34px 34px;
+      mask-image:radial-gradient(circle at 50% 45%, #000 0 48%, transparent 78%);
+      opacity:.55;
+      z-index:0;
+    }
+    .campus-card{
+      width:min(86%, 520px);
+      min-height:360px;
+      padding:28px;
+      border-radius:34px;
+      border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.035));
+      box-shadow:0 44px 100px rgba(0,0,0,.42), 0 0 70px rgba(211,166,70,.18);
+      backdrop-filter:blur(14px);
+      transform:perspective(900px) rotateY(-9deg) rotateX(6deg);
+      position:relative;
+      z-index:2;
+      overflow:hidden;
+    }
+    .campus-card::before{
+      content:"";
+      position:absolute;
+      right:-110px;
+      top:-110px;
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(240,200,106,.34),transparent 62%);
+      pointer-events:none;
+    }
+    .campus-card-head{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:28px;
+      position:relative;
+      z-index:2;
+    }
+    .mini-shield{
+      width:48px;
+      height:48px;
+      border-radius:16px;
+      background:linear-gradient(180deg,var(--gold-2),var(--gold));
+      display:grid;
+      place-items:center;
+      color:#1c1710;
+      font-weight:900;
+      box-shadow:0 14px 32px rgba(211,166,70,.32);
+    }
+    .campus-card-head b{display:block;font-size:18px;letter-spacing:.06em;color:#fff}
+    .campus-card-head span{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+    .campus-dashboard{
+      position:relative;
+      z-index:2;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .dash-main,.dash-side,.dash-tile{
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(0,0,0,.22);
+      border-radius:22px;
+    }
+    .dash-main{min-height:150px;padding:20px}
+    .dash-main strong{display:block;font-size:26px;line-height:1.05;letter-spacing:-.04em;margin-bottom:12px}
+    .dash-line{height:8px;border-radius:999px;background:rgba(255,255,255,.12);margin:10px 0;overflow:hidden}
+    .dash-line:nth-child(3){width:72%}.dash-line:nth-child(4){width:52%}
+    .dash-line::before{content:"";display:block;width:48%;height:100%;background:linear-gradient(90deg,var(--gold-2),rgba(240,200,106,.2));border-radius:999px}
+    .dash-side{padding:14px;display:grid;gap:10px}
+    .dash-tile{padding:13px;min-height:54px;color:#f0e8d8;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+    .dash-tile span{color:var(--gold-2);font-size:18px}
+    .campus-tags{
+      position:relative;
+      z-index:2;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .campus-tags span{
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.04);
+      color:#e7dcc8;
+      font-size:12px;
+      font-weight:700;
+    }
+    .pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .pill{padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13px;font-weight:700;color:var(--muted)}
+    .accent{color:var(--gold-2)}
+
+    .team-grid{display:grid;gap:18px;grid-template-columns:repeat(3,1fr);min-width:0}
+    .team-card,.card,.feature-card,.metric-card,.compare-card,.problem-card,.stack-card{
+      position:relative;
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.018));
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:24px;
+      overflow:hidden;
+      min-width:0;
+    }
+    .team-card::before,.feature-card::before,.compare-card::before,.problem-card::before,.stack-card::before{
+      content:""; position:absolute; inset:auto auto 0 0; width:100%; height:1px; background:linear-gradient(90deg,rgba(240,200,106,.5), transparent 65%);
+    }
+    .team-card{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+    .icon-round{width:64px;height:64px;border-radius:22px;display:grid;place-items:center;background:rgba(211,166,70,.1);border:1px solid rgba(211,166,70,.24);color:var(--gold-2);font-size:26px;box-shadow:0 12px 28px rgba(211,166,70,.15)}
+    .icon-round svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    .team-card h3,.feature-card h3,.compare-card h3,.problem-card h3,.stack-card h3{margin:0 0 6px;font-size:22px;letter-spacing:-.03em}
+    .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+    .role{display:inline-block;color:var(--gold-2);font-size:12px;font-weight:700;margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em;line-height:1.4}
+    .team-card p,.feature-card p,.problem-card p,.stack-card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+
+    .compare-layout{display:grid;grid-template-columns:1fr 64px 1fr;gap:16px;align-items:start;min-width:0}
+    .compare-column{min-width:0}
+    .compare-column .heading{font-size:14px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:14px}
+    .compare-item{
+      display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;padding:16px;border-radius:20px;background:rgba(255,255,255,.02);border:1px solid var(--line);margin-bottom:12px;min-width:0;
+    }
+    .compare-item .mini{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.04);display:grid;place-items:center;color:var(--muted);font-size:18px}
+    .compare-item b{display:block;margin-bottom:4px;font-size:15px}
+    .compare-item span{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+    .compare-item.good .mini{background:rgba(211,166,70,.14);color:var(--gold-2)}
+    .compare-item.good b{color:#fff}
+    .compare-arrow{display:grid;gap:18px;padding-top:50px}
+    .arrow-row{height:70px;display:grid;place-items:center;color:rgba(247,239,226,.4);font-size:24px}
+    .summary-banner{margin-top:12px;padding:18px 22px;border-radius:22px;border:1px solid rgba(211,166,70,.2);background:linear-gradient(90deg,rgba(211,166,70,.14),rgba(211,166,70,.04))}
+    .summary-banner b{display:block;font-size:17px;margin-bottom:6px}
+    .summary-banner span{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+
+    .problem-grid,.feature-grid,.metric-grid,.prospect-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;min-width:0}
+    .problem-card,.feature-card{min-height:230px}
+    .problem-card .icon-round,.feature-card .icon-round{width:56px;height:56px;border-radius:18px;font-size:24px;margin-bottom:18px}
+    .problem-card h3,.feature-card h3{font-size:20px}
+
+    .module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;min-width:0}
+    .module-card{
+      position:relative;
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.018));
+      border:1px solid var(--line);
+      border-radius:26px;
+      padding:24px;
+      overflow:hidden;
+      min-width:0;
+    }
+    .module-card::before{content:""; position:absolute; inset:auto auto 0 0; width:100%; height:1px;}
+    .module-card.c-gold::before{background:linear-gradient(90deg,var(--gold-2), transparent 65%)}
+    .module-card.c-green::before{background:linear-gradient(90deg,var(--green), transparent 65%)}
+    .module-card.c-blue::before{background:linear-gradient(90deg,var(--blue), transparent 65%)}
+    .module-card.c-purple::before{background:linear-gradient(90deg,var(--purple), transparent 65%)}
+    .module-card.c-cyan::before{background:linear-gradient(90deg,var(--cyan), transparent 65%)}
+    .module-card.c-olive::before{background:linear-gradient(90deg,var(--olive), transparent 65%)}
+    .module-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;min-width:0}
+    .module-badge{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:22px;border:1px solid var(--line)}
+    .module-head b{font-size:19px;letter-spacing:-.02em;min-width:0}
+    .c-gold .module-badge{background:rgba(211,166,70,.12);color:var(--gold-2);border-color:rgba(211,166,70,.24)}
+    .c-green .module-badge{background:rgba(111,208,129,.12);color:var(--green);border-color:rgba(111,208,129,.24)}
+    .c-blue .module-badge{background:rgba(105,183,232,.12);color:var(--blue);border-color:rgba(105,183,232,.24)}
+    .c-purple .module-badge{background:rgba(167,139,250,.12);color:var(--purple);border-color:rgba(167,139,250,.24)}
+    .c-cyan .module-badge{background:rgba(72,224,213,.12);color:var(--cyan);border-color:rgba(72,224,213,.24)}
+    .c-olive .module-badge{background:rgba(164,183,91,.12);color:var(--olive);border-color:rgba(164,183,91,.24)}
+    .module-card>p{margin:0 0 14px;color:var(--dim);font-size:13px;line-height:1.5}
+    .module-list{display:flex;flex-wrap:wrap;gap:8px}
+    .module-list span{padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted)}
+
+    .device-stage{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:center}
+    .device-notes{display:grid;gap:14px}
+    .device-note{padding:18px 20px;border-radius:22px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+    .device-note b{display:block;font-size:18px;margin-bottom:8px}
+    .device-note span{display:block;color:var(--muted);line-height:1.55}
+
+    .stack-flow{display:grid;gap:16px;min-width:0}
+    .flow-top,.flow-core,.flow-bottom{display:grid;gap:16px;min-width:0}
+    .flow-top{grid-template-columns:repeat(4,1fr)}
+    .flow-bottom{grid-template-columns:repeat(4,1fr)}
+    .node{padding:18px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.025);min-height:100px;min-width:0}
+    .node b{display:block;font-size:16px;margin-bottom:8px}
+    .node span{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+    .flow-core{grid-template-columns:1.1fr 1fr;min-width:0}
+    .gateway{padding:26px;border-radius:26px;border:1px solid rgba(211,166,70,.25);background:linear-gradient(180deg,rgba(211,166,70,.12),rgba(255,255,255,.03));min-height:230px;min-width:0}
+    .gateway h3{margin:0 0 12px;font-size:25px;letter-spacing:-.03em}
+    .micro-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;min-width:0}
+    .micro{padding:12px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.06);font-size:13px;color:#e2d7c4;text-align:center;min-width:0}
+    .stack-note{padding:20px;border-radius:22px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+    .stack-note p{margin:0 0 10px;color:var(--muted);line-height:1.55}
+
+    .palette-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px;min-width:0}
+    .swatch{border:1px solid var(--line);border-radius:22px;padding:20px;background:rgba(255,255,255,.02);position:relative;overflow:hidden;min-width:0}
+    .swatch .chip{width:100%;height:54px;border-radius:14px;margin-bottom:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+    .swatch b{display:block;font-size:15px;margin-bottom:4px}
+    .swatch code{display:block;font-size:12px;color:var(--dim);font-family:ui-monospace,monospace;margin-bottom:8px;white-space:normal}
+    .swatch span{display:block;color:var(--muted);font-size:12.5px;line-height:1.45}
+
+    .prospect-grid .feature-card{min-height:200px}
+    .contact-card{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px;min-width:0}
+    .contact{padding:22px;border-radius:24px;background:rgba(255,255,255,.03);border:1px solid var(--line);min-width:0}
+    .contact strong{display:block;font-size:19px;margin-bottom:6px}
+    .contact span{display:block;color:var(--muted);line-height:1.55;font-size:14px}
+
+    .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px;min-width:0}
+    .stat-card{padding:24px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));text-align:left;min-width:0}
+    .stat-card .big{font-size:38px;font-weight:800;letter-spacing:-.04em;color:var(--gold-2);line-height:1;margin-bottom:10px;font-variant-numeric:tabular-nums}
+    .stat-card span{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+
+    .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border-radius:18px;border:1px solid rgba(211,166,70,.18);text-decoration:none;color:#1c1710;font-weight:700;background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 18px 36px rgba(211,166,70,.2);transition:.25s ease}
+    .btn.secondary{background:rgba(255,255,255,.03);border-color:var(--line);color:#fff;box-shadow:none}
+    .btn:hover{transform:translateY(-2px)}
+    .anim{opacity:0;transform:translateY(18px);transition:opacity .65s ease, transform .65s ease}
+    .visible .anim,.anim.visible{opacity:1;transform:translateY(0)}
+    .delay-1{transition-delay:.08s}.delay-2{transition-delay:.16s}.delay-3{transition-delay:.24s}.delay-4{transition-delay:.32s}.delay-5{transition-delay:.4s}.delay-6{transition-delay:.48s}
+    .mobile-bar{display:none}
+
+    @media (max-width: 1150px){
+      .layout{display:block}
+      .sidebar{position:fixed;left:0;right:0;top:0;width:auto;min-height:auto;height:auto;z-index:50;padding:14px 16px 16px;display:none}
+      .sidebar.open{display:flex}
+      .content{padding:96px 18px 120px}
+      .mobile-bar{display:flex;position:fixed;left:0;right:0;top:0;z-index:60;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(17,16,13,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+      .mobile-bar button{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#fff;font-size:20px}
+      .mobile-bar b{font-size:15px}
+      .cols,.split,.device-stage,.flow-core,.contact-card{grid-template-columns:1fr}
+      .problem-grid,.feature-grid,.prospect-grid,.metric-grid,.team-grid,.module-grid{grid-template-columns:1fr}
+      .compare-layout{grid-template-columns:1fr}
+      .compare-arrow{display:none}
+      .flow-top,.flow-bottom,.micro-row,.palette-grid,.stat-row{grid-template-columns:1fr 1fr}
+      .shell{padding:26px}
+      .headline{max-width:none}
+    }
+    @media (max-width: 700px){
+      .shell{padding:22px;border-radius:28px}
+      .subhead{font-size:32px}
+      .headline{font-size:46px}
+      .flow-top,.flow-bottom,.micro-row,.palette-grid,.stat-row{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-bar">
+    <b>Mealify · презентация</b>
+    <button id="menuToggle" aria-label="Меню">☰</button>
+  </div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-mark">
+            <div class="shield">M</div>
+            <div>
+              <h1>Mealify</h1>
+            </div>
+          </div>
+          <p>Веб-система оперативного контроля производства</p>
+        </div>
+        <div class="nav-title">Разделы</div>
+        <nav class="nav-list" id="navList">
+          <a class="nav-link active" href="#cover"><div class="num">01</div><div><b>Титульный экран</b><span>О системе и команде</span></div></a>
+          <a class="nav-link" href="#team"><div class="num">02</div><div><b>Команда</b><span>Три участника</span></div></a>
+          <a class="nav-link" href="#problems"><div class="num">03</div><div><b>Проблемы</b><span>Что мешает цехам</span></div></a>
+          <a class="nav-link" href="#analysis"><div class="num">04</div><div><b>Анализ решений</b><span>Преимущества системы</span></div></a>
+          <a class="nav-link" href="#modules"><div class="num">05</div><div><b>Модули</b><span>Функционал системы</span></div></a>
+          <a class="nav-link" href="#features"><div class="num">06</div><div><b>Особые фичи</b><span>AI, видео, доска</span></div></a>
+          <a class="nav-link" href="#stack"><div class="num">07</div><div><b>Технологии</b><span>Стек и архитектура</span></div></a>
+          <a class="nav-link" href="#palette"><div class="num">08</div><div><b>Дизайн</b><span>Цветовая система</span></div></a>
+          <a class="nav-link" href="#prospects"><div class="num">09</div><div><b>Перспективы</b><span>Для кого и рост</span></div></a>
+        </nav>
+      </div>
+      <div class="sidebar-note">
+        <b>В реальном времени</b>
+        <span>Polling каждые 6 секунд — данные обновляются на всех устройствах одновременно.</span>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="section" id="cover">
+        <div class="shell visible">
+          <div class="cols">
+            <div>
+              <div class="slide-no anim">01 / Титульный экран</div>
+              <div class="kicker anim delay-1">Mealify · CRM управления производством</div>
+              <h2 class="headline anim delay-2">Контроль <span>цеха</span></h2>
+              <p class="lead anim delay-3">Веб-система оперативного контроля производства полуфабрикатов — пельмени, котлеты, вареники, манты, хинкали, блинчики. Заменяет Excel, мессенджеры и бумажные журналы. Всё в одном интерфейсе, в реальном времени, с доступом с любого устройства.</p>
+              <div class="pills anim delay-4">
+                <div class="pill">Реальное время</div>
+                <div class="pill">Веб-доступ</div>
+                <div class="pill">5–50 сотрудников</div>
+              </div>
+            </div>
+            <div class="hero-build anim delay-3">
+              <div class="campus-card">
+                <div class="campus-card-head">
+                  <div class="mini-shield">M</div>
+                  <div><b>Mealify</b><span>Единая система контроля</span></div>
+                </div>
+                <div class="campus-dashboard">
+                  <div class="dash-main">
+                    <strong>Dashboard<br>цеха</strong>
+                    <div class="dash-line"></div>
+                    <div class="dash-line"></div>
+                    <div class="dash-line"></div>
+                  </div>
+                  <div class="dash-side">
+                    <div class="dash-tile">Выпуск <span>▦</span></div>
+                    <div class="dash-tile">Склад <span>▣</span></div>
+                    <div class="dash-tile">Долги <span>↗</span></div>
+                  </div>
+                </div>
+                <div class="campus-tags">
+                  <span>AI-помощник</span>
+                  <span>Видеонаблюдение</span>
+                  <span>Ролевой доступ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="team">
+        <div class="shell">
+          <div class="slide-no anim">02 / Команда и роли</div>
+          <div class="kicker anim delay-1">Кто представляет проект</div>
+          <h2 class="subhead anim delay-2">Команда <span>проекта</span></h2>
+          <p class="lead anim delay-3" style="max-width:820px">Над системой работали три участника. Такое разделение помогает чётко разграничить дизайн интерфейса, серверную логику и работу с данными — от проектирования до рабочего продукта.</p>
+          <div class="team-grid" style="margin-top:28px">
+            <div class="team-card anim delay-2">
+              <div class="icon-round"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="12" rx="2.5"></rect><path d="M8 20h8"></path><path d="M12 16v4"></path><path d="M7.5 8h5"></path><path d="M7.5 11h9"></path></svg></div>
+              <div>
+                <div class="role">UI/UX Designer · Frontend Developer</div>
+                <h3>Иблаев Абдул-Рахим</h3>
+                <p>Отвечает за визуальный язык системы, дизайн интерфейсов, пользовательский опыт и фронтенд на React.</p>
+              </div>
+            </div>
+            <div class="team-card anim delay-3">
+              <div class="icon-round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l8 4.4-8 4.4-8-4.4 8-4.4z"></path><path d="M4 12l8 4.4 8-4.4"></path><path d="M4 16.3l8 4.2 8-4.2"></path></svg></div>
+              <div>
+                <div class="role">Backend Developer · Архитектор</div>
+                <h3>Абдулкадыров Мухаммад</h3>
+                <p>Отвечает за серверную часть на Node.js, базу данных PostgreSQL, аутентификацию JWT и ролевую безопасность на уровне API.</p>
+              </div>
+            </div>
+            <div class="team-card anim delay-4">
+              <div class="icon-round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M8 16l3-4 3 2 4-6"></path></svg></div>
+              <div>
+                <div class="role">Project Manager · Аналитик</div>
+                <h3>Саидов Мохьмад-Эмин</h3>
+                <p>Отвечает за проработку модулей, бизнес-логику производства, анализ сценариев работы цеха и интеграцию частей системы.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="problems">
+        <div class="shell">
+          <div class="slide-no anim">03 / Анализ проблем</div>
+          <div class="kicker anim delay-1">Зачем это нужно</div>
+          <h2 class="subhead anim delay-2">Почему цеху нужна <span>единая система</span></h2>
+          <p class="lead anim delay-3">Сейчас на производстве данные распределены по таблицам Excel, мессенджерам и бумажным журналам. Из-за этого владелец не видит, что происходит в цехе прямо сейчас, теряется время на звонки рабочим, а ошибки и недостачи всплывают слишком поздно.</p>
+          <div class="problem-grid" style="margin-top:30px">
+            <article class="problem-card anim delay-2">
+              <div class="icon-round">◌</div>
+              <h3>Данные разбросаны</h3>
+              <p>Задания в мессенджерах, выпуск в Excel, остатки сырья в тетради. Чтобы собрать общую картину, нужно вручную сводить информацию из нескольких источников.</p>
+            </article>
+            <article class="problem-card anim delay-3">
+              <div class="icon-round">⌁</div>
+              <h3>Нет видимости в реальном времени</h3>
+              <p>Владелец не знает, сколько произведено за смену, какой процент брака и кто из магазинов остался должен — без звонков рабочим и проверок «позвони узнай».</p>
+            </article>
+            <article class="problem-card anim delay-4">
+              <div class="icon-round">▣</div>
+              <h3>Ручной учёт ошибается</h3>
+              <p>Партии с истёкшим сроком, потерянные долги магазинов, неучтённый брак и спорные расчёты зарплаты — всё это следствие бумажного и табличного учёта.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="analysis">
+        <div class="shell">
+          <div class="slide-no anim">04 / Анализ существующих решений</div>
+          <div class="kicker anim delay-1">Сравнение подходов</div>
+          <h2 class="subhead anim delay-2">Разрозненные инструменты против <span>единой системы</span></h2>
+          <p class="lead anim delay-3">Типичные инструменты учёта закрывают только одну задачу, и приходится держать сразу несколько разных систем. Наша система выигрывает тем, что собирает производство, склад, продажи, персонал и аналитику в одном интерфейсе и связывает их в единый рабочий сценарий цеха.</p>
+          <div class="compare-layout" style="margin-top:28px">
+            <div class="compare-column anim delay-2">
+              <div class="heading">Привычные инструменты</div>
+              <div class="compare-item"><div class="mini">◫</div><div><b>Таблицы Excel</b><span>Хранят данные, но не обновляются у всех сразу и легко ломаются от ручных правок.</span></div></div>
+              <div class="compare-item"><div class="mini">⌘</div><div><b>Мессенджеры</b><span>Удобны для общения, но задания теряются в переписке, а статусы нигде не фиксируются.</span></div></div>
+              <div class="compare-item"><div class="mini">◎</div><div><b>Бумажные журналы</b><span>Привычны цеху, но их не видно удалённо, а данные легко потерять или забыть внести.</span></div></div>
+              <div class="compare-item"><div class="mini">◔</div><div><b>1С и тяжёлые ERP</b><span>Мощные, но дорогие и избыточные для цеха на 5–50 человек, требуют долгого внедрения.</span></div></div>
+            </div>
+            <div class="compare-arrow anim delay-3">
+              <div class="arrow-row">→</div>
+              <div class="arrow-row">→</div>
+              <div class="arrow-row">→</div>
+              <div class="arrow-row">→</div>
+            </div>
+            <div class="compare-column anim delay-4">
+              <div class="heading">Наша система</div>
+              <div class="compare-item good"><div class="mini">⬢</div><div><b>Всё в одном интерфейсе</b><span>Производство, склад, продажи, персонал и аналитика доступны из одного окна.</span></div></div>
+              <div class="compare-item good"><div class="mini">⇄</div><div><b>Реальное время</b><span>Polling каждые 6 секунд — изменение с компьютера менеджера видно рабочему на телефоне.</span></div></div>
+              <div class="compare-item good"><div class="mini">▥</div><div><b>Ролевая безопасность</b><span>Рабочий не видит цены, маржу и чужие зарплаты — разграничение на уровне UI и API.</span></div></div>
+              <div class="compare-item good"><div class="mini">✦</div><div><b>Лёгкий вход</b><span>Веб-доступ с любого устройства, AI-помощник по функционалу, без тяжёлого внедрения.</span></div></div>
+            </div>
+          </div>
+          <div class="summary-banner anim delay-5">
+            <b>Главное преимущество системы — полная видимость в реальном времени.</b>
+            <span>Владелец открывает Dashboard и сразу видит выпуск за сегодня, прибыль, долги, процент брака и активные задания. Менеджер ставит задание — рабочий видит его через секунды. Именно эта связность отличает систему от набора разрозненных таблиц и чатов.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="modules">
+        <div class="shell">
+          <div class="slide-no anim">05 / Модули системы</div>
+          <div class="kicker anim delay-1">Функционал</div>
+          <h2 class="subhead anim delay-2">Шесть блоков, закрывающих <span>весь цикл</span></h2>
+          <p class="lead anim delay-3">Система разбита на логические модули — от постановки заданий рабочим до расчёта прибыли и администрирования. Каждый блок решает свою зону ответственности, а вместе они покрывают весь путь продукции от сырья до отгрузки в магазин.</p>
+          <div class="module-grid">
+            <article class="module-card c-gold anim delay-2">
+              <div class="module-head"><div class="module-badge">▦</div><b>Производство</b></div>
+              <p>Полный цикл выпуска и контроль качества</p>
+              <div class="module-list"><span>Задания</span><span>Выпуск</span><span>Планирование</span><span>Партии</span><span>Брак</span></div>
+            </article>
+            <article class="module-card c-green anim delay-3">
+              <div class="module-head"><div class="module-badge">▥</div><b>Склад и сырьё</b></div>
+              <p>Остатки, поставки и движение материалов</p>
+              <div class="module-list"><span>Сырьё</span><span>Поставки</span><span>Закупки</span><span>Движение</span></div>
+            </article>
+            <article class="module-card c-blue anim delay-4">
+              <div class="module-head"><div class="module-badge">◈</div><b>Продажи и магазины</b></div>
+              <p>Отгрузки, долги и Kanban-доска заказов</p>
+              <div class="module-list"><span>Магазины</span><span>Продажи</span><span>Долги</span><span>Доска заказов</span></div>
+            </article>
+            <article class="module-card c-purple anim delay-2">
+              <div class="module-head"><div class="module-badge">◉</div><b>Персонал</b></div>
+              <p>Учёт времени, выработки и оплаты</p>
+              <div class="module-list"><span>Посещаемость</span><span>KPI</span><span>Расчёт оплаты</span></div>
+            </article>
+            <article class="module-card c-cyan anim delay-3">
+              <div class="module-head"><div class="module-badge">◴</div><b>Аналитика</b></div>
+              <p>Сводки, отчёты и расчёт прибыли</p>
+              <div class="module-list"><span>Dashboard</span><span>Отчёты</span><span>Прибыль</span></div>
+            </article>
+            <article class="module-card c-olive anim delay-4">
+              <div class="module-head"><div class="module-badge">▤</div><b>Администрирование</b></div>
+              <p>Роли, журнал действий и оповещения</p>
+              <div class="module-list"><span>Пользователи</span><span>Журнал</span><span>Уведомления</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="shell">
+          <div class="slide-no anim">06 / Особые фичи</div>
+          <div class="kicker anim delay-1">Что выделяет систему</div>
+          <h2 class="subhead anim delay-2">Возможности, которых нет <span>в таблицах</span></h2>
+          <p class="lead anim delay-3">Помимо базового учёта, в систему встроены инструменты, которые делают её полноценным рабочим местом цеха: умный помощник, видеонаблюдение прямо в интерфейсе и отдельная доска заказов для вывода на экран в цеху.</p>
+          <div class="feature-grid" style="margin-top:30px">
+            <article class="feature-card anim delay-2">
+              <div class="icon-round">✦</div>
+              <h3>AI-помощник</h3>
+              <p>Встроенный чат-бот на базе OpenRouter знает весь функционал. Отвечает «как создать задание», «где посмотреть долги», «как рассчитать зарплату». Есть быстрые кнопки по разделам, хранит историю до 30 сообщений.</p>
+            </article>
+            <article class="feature-card anim delay-3">
+              <div class="icon-round">▣</div>
+              <h3>Видеонаблюдение</h3>
+              <p>Страница «Камеры» поддерживает RTSP через FFmpeg, HLS с прокси, MJPEG-снапшоты и iframe-embed (YouTube, Rutube, VK Video). Сетки 1×1, 2×2, 3×3 и полноэкранный режим по двойному клику.</p>
+            </article>
+            <article class="feature-card anim delay-4">
+              <div class="icon-round">◈</div>
+              <h3>Доска заказов без логина</h3>
+              <p>Отдельный режим <code>/?board=1</code> для вывода на телевизор в цеху. Показывает активные заказы в Kanban, а финансовые данные — цены и себестоимость — скрыты на уровне сервера.</p>
+            </article>
+            <article class="feature-card anim delay-3">
+              <div class="icon-round">⇄</div>
+              <h3>Синхронизация в реальном времени</h3>
+              <p>Все данные хранятся на сервере в PostgreSQL. Polling каждые 6 секунд: меняешь задание с компьютера — рабочий видит на телефоне через секунды. При потере связи — красная плашка «Нет связи».</p>
+            </article>
+            <article class="feature-card anim delay-4">
+              <div class="icon-round">▥</div>
+              <h3>Ролевая безопасность</h3>
+              <p>Четыре роли: admin, manager, worker, owner. Рабочий не видит цены, себестоимость, маржу и чужие зарплаты. Разграничение и в интерфейсе, и на уровне API — сервер проверяет роль независимо от фронтенда.</p>
+            </article>
+            <article class="feature-card anim delay-5">
+              <div class="icon-round">◴</div>
+              <h3>Партии и сроки годности</h3>
+              <p>Каждая партия имеет дату выпуска, срок годности 7 дней и статус: активна, отгружена или списана. Система не даёт потерять из виду продукцию с истекающим сроком.</p>
+            </article>
+            <article class="feature-card anim delay-2">
+              <div class="icon-round">⌕</div>
+              <h3>Сквозной поиск</h3>
+              <p>Поисковик находит задания, партии, магазины и сотрудников по всей системе за секунды — не нужно вручную листать разделы и таблицы, чтобы найти нужную запись.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="stack">
+        <div class="shell">
+          <div class="slide-no anim">07 / Технологический стек</div>
+          <div class="kicker anim delay-1">Архитектура</div>
+          <h2 class="subhead anim delay-2">Стек, который держит <span>реальное время</span></h2>
+          <p class="lead anim delay-3">Архитектура построена на разделении клиента и сервера. Фронтенд на React общается с бэкендом на Node.js, данные хранятся в PostgreSQL, а синхронизация между устройствами обеспечивается коротким polling-циклом.</p>
+          <div class="stack-flow" style="margin-top:30px">
+            <div class="flow-top">
+              <div class="node anim delay-2"><b>Фронтенд</b><span>React 19, TypeScript, Recharts — интерфейс и графики аналитики.</span></div>
+              <div class="node anim delay-3"><b>Видео</b><span>HLS, MJPEG, iframe-embed, FFmpeg (RTSP→HLS).</span></div>
+              <div class="node anim delay-4"><b>AI</b><span>OpenRouter API — встроенный помощник по системе.</span></div>
+              <div class="node anim delay-5"><b>Деплой</b><span>VPS, PM2, SFTP — выкладка и управление процессами.</span></div>
+            </div>
+            <div class="flow-core">
+              <div class="gateway anim delay-2">
+                <div class="eyebrow">Node.js · Express · PostgreSQL</div>
+                <h3>Бэкенд и хранение данных</h3>
+                <p class="muted" style="margin:0;line-height:1.6">Сервер на Node.js + Express управляет всей бизнес-логикой: задания, выпуск, партии, склад, продажи, долги, расчёт зарплаты. Все данные хранятся в PostgreSQL. Аутентификация — JWT с access и refresh токенами в httpOnly cookies.</p>
+                <div class="micro-row">
+                  <div class="micro">Производство</div>
+                  <div class="micro">Склад</div>
+                  <div class="micro">Продажи</div>
+                  <div class="micro">Персонал</div>
+                </div>
+              </div>
+              <div class="stack-note anim delay-4">
+                <h3 style="margin:0 0 10px;font-size:22px">Синхронизация и безопасность</h3>
+                <p>Polling каждые 6 секунд держит данные одинаковыми на всех устройствах. JWT с refresh-токенами обеспечивает безопасную сессию, а httpOnly cookies защищают от кражи токена с клиента.</p>
+                <p>Ролевая модель проверяется на сервере независимо от фронтенда: даже если изменить интерфейс, API не отдаст рабочему цены, маржу и чужие зарплаты.</p>
+              </div>
+            </div>
+            <div class="flow-bottom">
+              <div class="node anim delay-3"><b>JWT</b><span>Access + refresh токены в httpOnly cookies.</span></div>
+              <div class="node anim delay-4"><b>Polling 6 сек</b><span>Обновление данных на всех устройствах одновременно.</span></div>
+              <div class="node anim delay-5"><b>PM2</b><span>Управление процессами и автоперезапуск на VPS.</span></div>
+              <div class="node anim delay-5"><b>Recharts</b><span>Графики прибыли, выработки и динамики на дашборде.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="palette">
+        <div class="shell">
+          <div class="slide-no anim">08 / Дизайн-система</div>
+          <div class="kicker anim delay-1">Визуальный язык</div>
+          <h2 class="subhead anim delay-2">Тёмная тема с <span>тёплым золотом</span></h2>
+          <p class="lead anim delay-3">Основа интерфейса — тёмная тема с чеченской эстетикой: глубокий коричнево-чёрный фон и тёплое золото как главный акцент. Панели используют glass-морфизм — стеклянный эффект поверх тёмного градиента. Каждый акцентный цвет несёт смысловую нагрузку.</p>
+          <div class="palette-grid">
+            <div class="swatch anim delay-2">
+              <div class="chip" style="background:linear-gradient(135deg,#D3A646,#F0C86A)"></div>
+              <b>Золото primary</b>
+              <code>#D3A646 → #F0C86A</code>
+              <span>Главные действия, активные кнопки, брендинг.</span>
+            </div>
+            <div class="swatch anim delay-3">
+              <div class="chip" style="background:#6FD081"></div>
+              <b>Зелёный success</b>
+              <code>#6FD081</code>
+              <span>Готово, выполнено, достаточный остаток.</span>
+            </div>
+            <div class="swatch anim delay-4">
+              <div class="chip" style="background:#FF6B5F"></div>
+              <b>Красный danger</b>
+              <code>#FF6B5F</code>
+              <span>Проблема, нехватка, срочно, отменено.</span>
+            </div>
+            <div class="swatch anim delay-5">
+              <div class="chip" style="background:#69B7E8"></div>
+              <b>Синий info</b>
+              <code>#69B7E8</code>
+              <span>В процессе, нейтральная информация.</span>
+            </div>
+            <div class="swatch anim delay-2">
+              <div class="chip" style="background:#A78BFA"></div>
+              <b>Фиолетовый</b>
+              <code>#A78BFA</code>
+              <span>Финальный статус перед отгрузкой.</span>
+            </div>
+            <div class="swatch anim delay-3">
+              <div class="chip" style="background:#F3A04D"></div>
+              <b>Оранжевый</b>
+              <code>#F3A04D</code>
+              <span>Предупреждение, важный приоритет.</span>
+            </div>
+            <div class="swatch anim delay-4">
+              <div class="chip" style="background:#48E0D5"></div>
+              <b>Бирюзовый</b>
+              <code>#48E0D5</code>
+              <span>Нейтральные теги, категории.</span>
+            </div>
+            <div class="swatch anim delay-5">
+              <div class="chip" style="background:#A4B75B"></div>
+              <b>Оливковый</b>
+              <code>#A4B75B</code>
+              <span>Производственные темы.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="prospects">
+        <div class="shell">
+          <div class="slide-no anim">09 / Для кого и перспективы</div>
+          <div class="kicker anim delay-1">Аудитория и рост</div>
+          <h2 class="subhead anim delay-2">Кому подходит и куда <span>развивать</span></h2>
+          <p class="lead anim delay-3">Система рассчитана на малый и средний пищевой бизнес: цех с 5–50 сотрудниками, поставляющий продукцию в магазины. Она даёт владельцу полную видимость в реальном времени — без звонков рабочим, без таблиц Excel, без «позвони узнай».</p>
+          <div class="stat-row">
+            <div class="stat-card anim delay-2">
+              <div class="big">6</div>
+              <span>модулей: производство, склад, продажи, персонал, аналитика, администрирование</span>
+            </div>
+            <div class="stat-card anim delay-3">
+              <div class="big">4</div>
+              <span>роли пользователей с разграничением доступа: admin, manager, worker, owner</span>
+            </div>
+            <div class="stat-card anim delay-4">
+              <div class="big">6с</div>
+              <span>интервал синхронизации — данные обновляются на всех устройствах</span>
+            </div>
+            <div class="stat-card anim delay-5">
+              <div class="big">5–50</div>
+              <span>сотрудников в цехе — целевой размер бизнеса для системы</span>
+            </div>
+          </div>
+          <div class="prospect-grid" style="margin-top:24px">
+            <article class="feature-card anim delay-2">
+              <div class="icon-round">▤</div>
+              <h3>Модульная архитектура</h3>
+              <p>Каждый блок — производство, склад, продажи, персонал — можно дорабатывать отдельно, не ломая систему целиком.</p>
+            </article>
+            <article class="feature-card anim delay-3">
+              <div class="icon-round">◌</div>
+              <h3>Любое устройство</h3>
+              <p>Веб-интерфейс работает с компьютера, планшета и телефона — доступ к цеху отовсюду без установки приложения.</p>
+            </article>
+            <article class="feature-card anim delay-4">
+              <div class="icon-round">✦</div>
+              <h3>AI и аналитика</h3>
+              <p>Встроенный помощник и графики прибыли уже есть; их можно расширять прогнозами выпуска и спроса магазинов.</p>
+            </article>
+          </div>
+          <div class="contact-card anim delay-5">
+            <div class="contact">
+              <strong>Иблаев Абдул-Рахим</strong>
+              <span>UI/UX Designer · Frontend Developer</span>
+            </div>
+            <div class="contact">
+              <strong>Абдулкадыров Мухаммад</strong>
+              <span>Backend Developer · Архитектор</span>
+            </div>
+            <div class="contact">
+              <strong>Саидов Мохьмад-Эмин</strong>
+              <span>Project Manager · Аналитик</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const sections = [...document.querySelectorAll('.section')];
+    const links = [...document.querySelectorAll('.nav-link')];
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.querySelectorAll('.anim').forEach(el => el.classList.add('visible'));
+          const id = '#' + entry.target.id;
+          links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === id));
+        }
+      });
+    }, {threshold: .42});
+    sections.forEach(section => observer.observe(section));
+
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    if(menuToggle){
+      menuToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+    }
+    links.forEach(link => link.addEventListener('click', () => sidebar.classList.remove('open')));
+
+    document.addEventListener('keydown', (event) => {
+      const active = links.findIndex(link => link.classList.contains('active'));
+      if(event.key === 'ArrowDown' || event.key === 'PageDown'){
+        event.preventDefault();
+        const next = Math.min(active + 1, sections.length - 1);
+        sections[next].scrollIntoView({behavior:'smooth'});
+      }
+      if(event.key === 'ArrowUp' || event.key === 'PageUp'){
+        event.preventDefault();
+        const prev = Math.max(active - 1, 0);
+        sections[prev].scrollIntoView({behavior:'smooth'});
+      }
+    });
+  </script>
+</body>
+</html>
